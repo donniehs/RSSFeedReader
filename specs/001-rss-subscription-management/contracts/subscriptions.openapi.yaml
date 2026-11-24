@@ -1,0 +1,75 @@
+openapi: 3.1.0
+info:
+  title: RSSFeedReader Subscriptions API
+  version: 1.0.0
+  description: Local MVP contract for listing and adding feed URL subscriptions. Feed URLs are stored and displayed without retrieval or parsing.
+servers:
+  - url: http://localhost:5151
+    description: Local development API
+paths:
+  /api/subscriptions:
+    get:
+      summary: List subscriptions
+      operationId: listSubscriptions
+      responses:
+        '200':
+          description: Current subscriptions, in insertion order. An empty collection is returned as an empty array.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Subscription'
+    post:
+      summary: Add a subscription
+      operationId: addSubscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionInput'
+      responses:
+        '201':
+          description: Subscription added; the response body can be appended to the visible list.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        '400':
+          description: Request body is missing or the URL value is empty or whitespace-only.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+components:
+  schemas:
+    SubscriptionInput:
+      type: object
+      additionalProperties: false
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          minLength: 1
+          description: Non-empty user-provided value. Whitespace-only values are rejected. URL syntax and feed validity are not checked.
+    Subscription:
+      type: object
+      additionalProperties: false
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          description: The submitted value, preserved for display.
+    Problem:
+      type: object
+      description: Problem details for a rejected request.
+      properties:
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
