@@ -10,8 +10,8 @@
 
 **Purpose**: Initialize the .NET solution and projects described in the implementation plan.
 
-- [ ] T001 Create `RSSFeedReader.sln` and the .NET 10 projects at `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj`, `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`, and `tests/RSSFeedReader.Tests/RSSFeedReader.Tests.csproj`.
-- [ ] T002 Configure `net10.0`, solution membership, backend and frontend project references, and xUnit, `Microsoft.AspNetCore.Mvc.Testing`, and bUnit test dependencies in `RSSFeedReader.sln`, `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj`, `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`, and `tests/RSSFeedReader.Tests/RSSFeedReader.Tests.csproj`.
+- [X] T001 Create `RSSFeedReader.sln` and the .NET 10 projects at `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj`, `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`, and `tests/RSSFeedReader.Tests/RSSFeedReader.Tests.csproj`.
+- [X] T002 Configure `net10.0`, solution membership, backend and frontend project references, and xUnit, `Microsoft.AspNetCore.Mvc.Testing`, and bUnit test dependencies in `RSSFeedReader.sln`, `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj`, `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`, and `tests/RSSFeedReader.Tests/RSSFeedReader.Tests.csproj`.
 
 ---
 
@@ -19,9 +19,9 @@
 
 **Purpose**: Establish local backend/frontend connectivity and remove template routing conflicts before story implementation.
 
-- [ ] T003 [P] Configure the backend local port and frontend-origin CORS policy in `backend/RSSFeedReader.Api/Properties/launchSettings.json` and `backend/RSSFeedReader.Api/Program.cs`.
-- [ ] T004 [P] Configure the frontend local port and API base URL in `frontend/RSSFeedReader.UI/Properties/launchSettings.json` and `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`.
-- [ ] T005 [P] Remove the template `Home.razor`, `Counter.razor`, and `Weather.razor` pages and update navigation links in `frontend/RSSFeedReader.UI/Pages/Home.razor`, `frontend/RSSFeedReader.UI/Pages/Counter.razor`, `frontend/RSSFeedReader.UI/Pages/Weather.razor`, and `frontend/RSSFeedReader.UI/Layout/NavMenu.razor`; verify only one page uses the `/` route.
+- [X] T003 [P] Configure the backend local port and frontend-origin CORS policy in `backend/RSSFeedReader.Api/Properties/launchSettings.json` and `backend/RSSFeedReader.Api/Program.cs`.
+- [X] T004 [P] Configure the frontend local port and API base URL in `frontend/RSSFeedReader.UI/Properties/launchSettings.json` and `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`.
+- [X] T005 [P] Remove the template `Home.razor`, `Counter.razor`, and `Weather.razor` pages and update navigation/layout in `frontend/RSSFeedReader.UI/Pages/Home.razor`, `frontend/RSSFeedReader.UI/Pages/Counter.razor`, `frontend/RSSFeedReader.UI/Pages/Weather.razor`, `frontend/RSSFeedReader.UI/Layout/NavMenu.razor`, and `frontend/RSSFeedReader.UI/Layout/MainLayout.razor`; verify no template root route remains before creating the subscription page in T011.
 
 **Checkpoint**: Backend and frontend projects have matching local configuration, and the UI has no template route conflicts.
 
@@ -35,15 +35,15 @@
 
 ### Tests for User Story 1
 
-- [ ] T006 [P] [US1] Write and run API integration tests for an initially empty list, adding and listing entries, repeated values, and rejection of empty or whitespace-only values in `tests/RSSFeedReader.Tests/SubscriptionsApiTests.cs`; verify the tests fail for the expected missing API behavior.
-- [ ] T007 [P] [US1] Write and run bUnit tests for the empty state and immediate display of the submitted full URL in `tests/RSSFeedReader.Tests/SubscriptionsPageTests.cs`; verify the tests fail for the expected missing UI behavior.
+- [X] T006 [P] [US1] Write and run API integration tests for an initially empty list, adding and listing entries, repeated values, and rejection of empty or whitespace-only values in `tests/RSSFeedReader.Tests/SubscriptionsApiTests.cs`; verify the tests fail for the expected missing API behavior.
+- [X] T007 [P] [US1] Write and run bUnit tests for the empty state and immediate display of the submitted full URL in `tests/RSSFeedReader.Tests/SubscriptionsPageTests.cs`; verify the tests fail for the expected missing UI behavior.
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] Create the URL-only `Subscription` model and process-local append/list store in `backend/RSSFeedReader.Api/Models/Subscription.cs` and `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs`, using `data-model.md` `Subscription.url` as the canonical field and validation definition.
-- [ ] T009 [US1] Implement `GET /api/subscriptions` and `POST /api/subscriptions` with the response and blank-input behavior in `specs/001-rss-subscription-management/contracts/subscriptions.openapi.yaml` in `backend/RSSFeedReader.Api/Program.cs`.
-- [ ] T010 [US1] Implement the configured subscriptions API client in `frontend/RSSFeedReader.UI/Services/SubscriptionClient.cs` using the API base URL from `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`.
-- [ ] T011 [US1] Implement the root subscription page with URL entry, blank-input prevention, empty state, immediate list update, and full URL display in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`.
+- [X] T008 [US1] Create the URL-only `Subscription` model and process-local append/list store in `backend/RSSFeedReader.Api/Models/Subscription.cs` and `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs`, using `data-model.md` `Subscription.url` as the canonical field and validation definition.
+- [X] T009 [US1] Implement `GET /api/subscriptions` and `POST /api/subscriptions` with the response and blank-input behavior in `specs/001-rss-subscription-management/contracts/subscriptions.openapi.yaml` in `backend/RSSFeedReader.Api/Program.cs`.
+- [X] T010 [US1] Implement the configured subscriptions API client in `frontend/RSSFeedReader.UI/Services/SubscriptionClient.cs` using the API base URL from `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`.
+- [X] T011 [US1] Implement the root subscription page with URL entry, blank-input prevention, empty state, immediate list update, and full URL display in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`.
 
 **Checkpoint**: User Story 1 works independently; the API tests and UI component tests pass.
 
@@ -53,7 +53,7 @@
 
 **Purpose**: Verify the complete MVP workflow and keep the run guide aligned with the implementation.
 
-- [ ] T012 Run the build, automated tests, backend/frontend startup, API base URL, CORS, browser connectivity, and no-feed-fetch checks from `specs/001-rss-subscription-management/quickstart.md`; update that guide if actual project launch profiles differ.
+- [X] T012 Run the build, automated tests, backend/frontend startup, API base URL, CORS, browser connectivity, and no-feed-fetch checks from `specs/001-rss-subscription-management/quickstart.md`; update that guide if actual project launch profiles differ.
 
 ---
 
